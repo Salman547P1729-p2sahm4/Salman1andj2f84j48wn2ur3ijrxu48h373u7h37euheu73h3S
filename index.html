@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Popup</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background:#e6f3f2;
+  }
+
+  /* RED POPUP */
+  .popup {
+    position: absolute;          /* CHANGE */
+    width: 350px;                /* CHANGE */
+    height:300px;               /* CHANGE */
+    top: 180px;                  /* CHANGE */
+    left: 50%;                   /* CHANGE */
+    transform: translateX(-50%);
+    background:black;
+    border-radius: 10px;
+    border-color:white;
+  }
+  /* TOP TEXT */
+  .popup-text {
+    position: absolute;          /* CHANGE */
+    top: 10px;
+    width: 100%;
+    text-align: center;
+    color:red;
+    background-color:yellow;
+    font-size: 14px;
+    font-weight: bold;
+    line-height:1px;
+  }
+
+  /* PASSWORD INPUT */
+  .password-box {
+    position: absolute;          /* CHANGE */
+    top: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    padding: 8px;
+    font-size: 16px;
+    
+    color:black;
+    background:white;
+    border:2px solid #000;
+    outline:none;
+  }
+
+  /* GIF COMMON */
+  .gif {
+    position: absolute;          /* CHANGE */
+    width: 130px;
+    height:130px;
+    border-radius:5px;
+  }
+
+  .gif-1 {
+    top: 55px;
+    left:1px;
+  }
+
+  .gif-2 {
+    top: 55px;
+    right:1px;
+  }
+  /* ENTER BUTTON */
+  .enter-btn {
+    position: absolute;          /* CHANGE */
+    top: 430px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 40px;
+    background: yellow;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  function checkPassword() {
+    const correctPassword = "Cat";   // 🔑 CHANGE YOUR PASSWORD HERE
+    const inputPassword = document.getElementById("password").value;
+
+    if (inputPassword === correctPassword) {
+      // ✅ WHERE TO GO IF PASSWORD IS CORRECT
+      window.location.href = "Home.html";  // CHANGE PAGE NAME
+    } else {
+      alert("Wrong password!");
+    }
+  }
+</script>
+
+</head>
+<body>
+
+  <!-- POPUP -->
+  <div class="popup">
+
+    <div class="popup-text"><p>Enter Password</p>   <p>Tell me what i like most</p></div>
+
+    <img src="img12.png" class="gif gif-1">
+    <img src="happy-cat.gif" class="gif gif-2">
+
+    <input type="password" id="password" class="password-box" placeholder="Password">
+
+  </div>
+
+  <!-- ENTER BUTTON -->
+  <button class="enter-btn" onclick="checkPassword()">Enter</button>
+
+</body>
+</html>
